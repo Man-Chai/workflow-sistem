@@ -45,8 +45,8 @@
                             </div>
 
                             <div class="field field-full">
-                                <label class="label">Peran akun</label>
-                                <input type="text" class="input" value="{{ $user->roleLabel() }}" disabled>
+                                <label class="label" for="role">Peran akun</label>
+                                <input type="text" id="role" class="input" value="{{ $user->roleLabel() }}" disabled>
                                 <span class="hint">Peran hanya dapat diubah oleh administrator.</span>
                             </div>
                         </div>

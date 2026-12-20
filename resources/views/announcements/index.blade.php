@@ -66,7 +66,7 @@
         <div class="filter-left">
             <div class="search-field">
                 <x-icon name="search" :size="15" />
-                <input type="search" name="q" value="{{ $search }}" class="input" placeholder="Cari judul atau isi kabar...">
+                <input type="search" name="q" value="{{ $search }}" class="input" placeholder="Cari judul atau isi kabar..." aria-label="Cari pemberitahuan">
             </div>
             @if($classes->isNotEmpty())
                 <select name="class" class="select" aria-label="Filter kelas">

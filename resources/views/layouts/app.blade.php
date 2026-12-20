@@ -150,7 +150,7 @@
             @if($switcherClasses->count() > 5)
                 <label class="sheet-search">
                     <x-icon name="search" :size="15" />
-                    <input type="search" class="input" placeholder="Cari kelas..." data-sheet-filter autocomplete="off">
+                    <input type="search" class="input" placeholder="Cari kelas..." aria-label="Cari kelas" data-sheet-filter autocomplete="off">
                 </label>
             @endif
             <div class="sheet-list">

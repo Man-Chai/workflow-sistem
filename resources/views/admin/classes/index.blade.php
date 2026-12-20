@@ -48,7 +48,7 @@
         <form method="GET" action="{{ route('classes.index') }}" class="filter-left">
             <div class="search-field">
                 <x-icon name="search" :size="15" />
-                <input type="search" name="q" value="{{ $search }}" class="input" placeholder="Cari kelas atau tahun ajaran...">
+                <input type="search" name="q" value="{{ $search }}" class="input" placeholder="Cari kelas atau tahun ajaran..." aria-label="Cari kelas atau tahun ajaran">
             </div>
             <button type="submit" class="btn btn-sm btn-outline">Cari</button>
             @if($search)

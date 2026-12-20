@@ -39,7 +39,7 @@
             @endif
             <div class="search-field">
                 <x-icon name="search" :size="15" />
-                <input type="search" name="q" value="{{ $search }}" class="input" placeholder="Cari nama atau email...">
+                <input type="search" name="q" value="{{ $search }}" class="input" placeholder="Cari nama atau email..." aria-label="Cari pengguna">
             </div>
             <button type="submit" class="btn btn-sm btn-outline">Cari</button>
         </form>

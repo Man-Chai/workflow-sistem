@@ -131,7 +131,7 @@
                     @if($classRoom->students->count() > 6)
                         <label class="list-search m-only">
                             <x-icon name="search" :size="15" />
-                            <input type="search" class="input" placeholder="Cari siswa, NIS, atau orang tua..." data-list-filter="#student-list" autocomplete="off">
+                            <input type="search" class="input" placeholder="Cari siswa, NIS, atau orang tua..." aria-label="Cari siswa, NIS, atau orang tua" data-list-filter="#student-list" autocomplete="off">
                         </label>
                     @endif
                     <div class="student-list m-only" id="student-list">
