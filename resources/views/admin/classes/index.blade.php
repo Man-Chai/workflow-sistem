@@ -59,7 +59,25 @@
 
     <div class="card">
         <div class="card-body">
-            <div class="table-wrap">
+            <div class="class-list m-only">
+                @forelse($rows as $row)
+                    <a href="{{ route('classes.show', $row['class']) }}" class="class-row">
+                        <span class="tile tone-{{ $row['class']->id % 6 }}">{{ \Illuminate\Support\Str::of($row['class']->name)->afterLast(' ')->upper()->limit(3, '') }}</span>
+                        <span class="class-row-meta">
+                            <strong>{{ $row['class']->name }}</strong>
+                            <small>{{ $row['class']->academic_year }} · {{ $row['class']->students_count }} siswa</small>
+                            <small class="{{ $row['class']->coordinator ? '' : 'is-warn' }}">{{ $row['class']->coordinator?->name ?? 'Belum ada koordinator' }} · {{ rupiah($row['balance']) }}</small>
+                        </span>
+                        <x-icon name="chevron-right" :size="16" />
+                    </a>
+                @empty
+                    <x-empty icon="school" title="Belum ada kelas" text="Tambahkan kelas pertama untuk mulai mengelola siswa, kas, dan agenda.">
+                        <a href="{{ route('classes.create') }}" class="btn btn-sm btn-primary">Tambah kelas</a>
+                    </x-empty>
+                @endforelse
+            </div>
+
+            <div class="table-wrap d-only">
                 <table class="table">
                     <thead>
                         <tr>

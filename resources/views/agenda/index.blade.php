@@ -11,11 +11,11 @@
         <div>
             <span class="eyebrow"><x-icon name="calendar" :size="13" /> Kalender komunitas</span>
             <h1 class="page-title">Agenda kelas</h1>
-            <p class="page-sub">Rapat, kegiatan, dan momen penting kelas dalam satu kalender bersama.</p>
+            <p class="page-sub d-only">Rapat, kegiatan, dan momen penting kelas dalam satu kalender bersama.</p>
         </div>
         <div class="page-actions">
             @if($user->isAdmin() || $user->isCoordinator())
-                <a href="{{ route('agenda.create') }}" class="btn btn-primary">
+                <a href="{{ route('agenda.create') }}" class="btn btn-primary fab-m">
                     <x-icon name="plus" :size="16" />
                     Tambah agenda
                 </a>
@@ -89,6 +89,15 @@
                 @php
                     $canManage = $user->isAdmin() || ($agenda->class_id && $user->canManageClass($agenda->class_id));
                     $isPast = $agenda->starts_at->isPast();
+                $dayDiff = (int) round(now()->startOfDay()->diffInDays($agenda->starts_at->copy()->startOfDay(), false));
+                $dueLabel = match (true) {
+                    $dayDiff === 0 => 'Hari ini',
+                    $dayDiff === 1 => 'Besok',
+                    $dayDiff > 1 => $dayDiff.' hari lagi',
+                    $dayDiff === -1 => 'Kemarin',
+                    default => abs($dayDiff).' hari lalu',
+                };
+                $dueSoon = $dayDiff >= 0 && $dayDiff <= 1;
                 @endphp
                 <article class="agenda-card">
                     <div class="agenda-card-head">
@@ -99,7 +108,8 @@
                         <div style="flex: 1; min-width: 0;">
                             <h3>{{ $agenda->title }}</h3>
                             <div class="agenda-meta">
-                                <span class="badge {{ $isPast ? 'badge-neutral' : 'badge-brand' }}">
+                                <span class="badge m-only {{ $dueSoon ? 'badge-warning' : ($isPast ? 'badge-neutral' : 'badge-brand') }}">{{ $dueLabel }}</span>
+                                <span class="badge d-only {{ $isPast ? 'badge-neutral' : 'badge-brand' }}">
                                     {{ $isPast ? 'Sudah berlangsung' : 'Akan datang' }}
                                 </span>
                                 <span class="badge badge-neutral">{{ $agenda->classRoom?->name ?? 'Semua kelas' }}</span>

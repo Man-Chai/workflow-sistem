@@ -14,7 +14,7 @@
     <div class="page-head">
         <div>
             <a href="{{ $user->isAdmin() ? route('classes.index') : route('dashboard') }}" class="card-link mb-2"><x-icon name="chevron-left" :size="12" /> Kembali</a>
-            <span class="eyebrow"><x-icon name="school" :size="13" /> {{ $classRoom->academic_year }}</span>
+            <span class="eyebrow eyebrow-keep"><x-icon name="school" :size="13" /> {{ $classRoom->academic_year }}</span>
             <h1 class="page-title">{{ $classRoom->name }}</h1>
             <p class="page-sub">{{ $classRoom->description ?: 'Kelola siswa, iuran, dan informasi kelas.' }}</p>
         </div>
@@ -32,7 +32,7 @@
         </div>
     </div>
 
-    <div class="stat-grid">
+    <div class="stat-grid stat-grid-compact">
         <div class="stat">
             <div class="stat-top">
                 <span class="stat-label">Siswa</span>
@@ -123,7 +123,45 @@
                         </form>
                     </div>
                 </details>
-                <div class="table-wrap">
+                @if($classRoom->students->isEmpty())
+                    <div class="m-only">
+                        <x-empty icon="users" title="Belum ada siswa" text="Tambahkan siswa ke kelas ini agar tagihan dan data orang tua dapat dikelola." />
+                    </div>
+                @else
+                    @if($classRoom->students->count() > 6)
+                        <label class="list-search m-only">
+                            <x-icon name="search" :size="15" />
+                            <input type="search" class="input" placeholder="Cari siswa, NIS, atau orang tua..." data-list-filter="#student-list" autocomplete="off">
+                        </label>
+                    @endif
+                    <div class="student-list m-only" id="student-list">
+                        @foreach($classRoom->students as $student)
+                            <div class="student-row" data-filter-item data-filter-text="{{ \Illuminate\Support\Str::lower($student->name.' '.$student->nis.' '.($student->parent?->name ?? '')) }}">
+                                <x-avatar :name="$student->name" size="sm" />
+                                <span class="student-meta">
+                                    <strong>{{ $student->name }}</strong>
+                                    <small>{{ $student->nis }} · {{ $student->gender === 'P' ? 'Perempuan' : 'Laki-laki' }}</small>
+                                    <small class="{{ $student->parent ? '' : 'is-warn' }}">{{ $student->parent?->name ?? 'Orang tua belum terhubung' }}</small>
+                                </span>
+                                <span class="row-actions">
+                                    <a href="{{ route('students.edit', $student) }}" class="icon-btn" aria-label="Ubah {{ $student->name }}">
+                                        <x-icon name="edit" :size="15" />
+                                    </a>
+                                    <form method="POST" action="{{ route('students.destroy', $student) }}" data-confirm="Hapus {{ $student->name }} dari kelas? Riwayat pembayaran siswa juga akan terhapus.">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="icon-btn is-danger" aria-label="Hapus {{ $student->name }}">
+                                            <x-icon name="trash" :size="15" />
+                                        </button>
+                                    </form>
+                                </span>
+                            </div>
+                        @endforeach
+                        <p class="sheet-empty" data-filter-empty hidden>Siswa tidak ditemukan.</p>
+                    </div>
+                @endif
+
+                <div class="table-wrap d-only">
                     <table class="table">
                         <thead>
                             <tr>

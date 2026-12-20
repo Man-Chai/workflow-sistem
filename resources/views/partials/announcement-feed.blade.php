@@ -1,4 +1,4 @@
-<div class="feed">
+<div class="feed m-cap-3">
     @forelse($announcements as $announcement)
         <div class="feed-item">
             <span class="feed-icon {{ $announcement->priority === 'mendesak' ? 'is-rose' : ($announcement->priority === 'penting' ? 'is-amber' : '') }}">

@@ -76,7 +76,7 @@
                                         {{ $user->roleLabel() }}
                                     </span>
                                 </td>
-                                <td class="small muted">
+                                <td class="small muted m-hide">
                                     @if($user->isParent())
                                         {{ $user->children_count }} anak terhubung
                                     @elseif($user->isCoordinator())
@@ -90,7 +90,7 @@
                                         {{ $user->is_active ? 'Aktif' : 'Nonaktif' }}
                                     </span>
                                 </td>
-                                <td class="small muted nowrap">
+                                <td class="small muted nowrap m-hide">
                                     {{ $user->last_login_at?->diffForHumans() ?? 'Belum pernah' }}
                                 </td>
                                 <td>

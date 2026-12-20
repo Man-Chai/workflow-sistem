@@ -22,8 +22,17 @@ class AnnouncementController extends Controller
             ->visibleTo($user)
             ->with(['creator', 'classRoom']);
 
-        if (in_array($request->query('priority'), ['normal', 'penting', 'mendesak'], true)) {
-            $query->where('priority', $request->query('priority'));
+        $priority = in_array($request->query('priority'), ['normal', 'penting', 'mendesak'], true)
+            ? $request->query('priority')
+            : null;
+        $pinned = $request->boolean('pinned');
+
+        if ($priority) {
+            $query->where('priority', $priority);
+        }
+
+        if ($pinned) {
+            $query->where('is_pinned', true);
         }
 
         if ($request->query('class') === 'global') {
@@ -53,7 +62,8 @@ class AnnouncementController extends Controller
         return view('announcements.index', [
             'announcements' => $announcements,
             'classes' => $classes,
-            'priority' => $request->query('priority'),
+            'priority' => $priority,
+            'pinned' => $pinned,
             'classFilter' => $request->query('class'),
             'search' => $request->query('q'),
             'totalCount' => (clone $base)->count(),

@@ -27,7 +27,7 @@
     @else
         <div class="page-head">
             <div>
-                <span class="eyebrow"><x-icon name="school" :size="13" /> {{ $class->name }} · {{ $class->academic_year }}</span>
+                <span class="eyebrow eyebrow-keep"><x-icon name="school" :size="13" /> {{ $class->name }} · {{ $class->academic_year }}</span>
                 <h1 class="page-title">{{ $greeting }}, {{ explode(' ', auth()->user()->name)[0] }}</h1>
                 <p class="page-sub">Kelola kas, verifikasi iuran, dan jaga kelas tetap terinformasi. {{ now()->translatedFormat('l, d F Y') }}.</p>
             </div>
@@ -226,7 +226,7 @@
                     <a href="{{ route('cash.index', ['class' => $class->id]) }}" class="card-link">Buku kas</a>
                 </div>
                 <div class="card-body">
-                    <div class="table-wrap">
+                    <div class="table-wrap m-cap-3">
                         <table class="table table-compact">
                             <thead>
                                 <tr>

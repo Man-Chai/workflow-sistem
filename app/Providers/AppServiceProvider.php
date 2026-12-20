@@ -25,6 +25,16 @@ class AppServiceProvider extends ServiceProvider
                 return;
             }
 
+            $view->with('switcherClasses', ($user->isAdmin() || $user->isCoordinator())
+                ? \App\Models\ClassRoom::query()
+                    ->whereIn('id', $user->accessibleClassIds())
+                    ->withCount('students')
+                    ->with('coordinator:id,name')
+                    ->orderBy('name')
+                    ->limit(100)
+                    ->get()
+                : collect());
+
             $view->with(
                 'notificationCount',
                 Announcement::query()

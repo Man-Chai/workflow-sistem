@@ -1,4 +1,4 @@
-<div class="agenda-list">
+<div class="agenda-list m-cap-3">
     @forelse($agendas as $agenda)
         <div class="agenda-row">
             <div class="date-block">

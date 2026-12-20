@@ -70,10 +70,42 @@
         </div>
     </div>
 
+    @if($classRows->isNotEmpty())
+        <section class="class-strip m-only" aria-label="Kelas">
+            <div class="strip-head">
+                <h2 class="strip-title">Kelas</h2>
+                <a href="{{ route('classes.index') }}" class="card-link">Lihat semua <x-icon name="arrow-right" :size="12" /></a>
+            </div>
+            <div class="strip-track">
+                @foreach($classRows as $row)
+                    <a href="{{ route('classes.show', $row['class']) }}" class="class-tile tone-{{ $row['class']->id % 6 }}">
+                        <span class="tile-banner">
+                            <strong>{{ $row['class']->name }}</strong>
+                            <small>{{ $row['class']->academic_year }}</small>
+                        </span>
+                        <span class="tile-avatar">
+                            @if($row['class']->coordinator)
+                                <x-avatar :name="$row['class']->coordinator->name" size="sm" />
+                            @else
+                                <span class="avatar-empty"><x-icon name="user" :size="16" /></span>
+                            @endif
+                        </span>
+                        <span class="tile-body">
+                            <span class="tile-line">{{ $row['class']->coordinator?->name ?? 'Belum ada koordinator' }}</span>
+                            <span class="tile-line is-muted">{{ $row['students'] }} siswa · {{ rupiah($row['balance']) }}</span>
+                            <span class="progress"><span class="progress-bar {{ $row['rate'] < 50 ? 'is-warn' : '' }}" style="width: {{ $row['rate'] }}%"></span></span>
+                            <span class="tile-line is-tiny is-muted">{{ $row['rate'] }}% iuran terkumpul</span>
+                        </span>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <div class="grid grid-main">
         @include('partials.cashflow', ['series' => $series])
 
-        <div class="card">
+        <div class="card d-only">
             <div class="card-head">
                 <div>
                     <h3 class="card-title"><x-icon name="school" :size="16" /> Kelas & koordinator</h3>
@@ -81,7 +113,7 @@
                 </div>
                 <a href="{{ route('classes.index') }}" class="card-link">Kelola <x-icon name="arrow-right" :size="12" /></a>
             </div>
-            <div class="card-body">
+            <div class="card-body m-cap-3">
                 @forelse($classRows as $row)
                     <div class="agenda-row">
                         <div class="date-block" style="width: 42px;">
@@ -182,7 +214,7 @@
                 <a href="{{ route('cash.index') }}" class="card-link">Buku kas</a>
             </div>
             <div class="card-body">
-                <div class="table-wrap">
+                <div class="table-wrap m-cap-3">
                     <table class="table table-compact">
                         <thead>
                             <tr>
